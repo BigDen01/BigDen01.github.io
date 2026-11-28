@@ -222,6 +222,13 @@ main.shell {
 .info-section p { white-space: pre-line; }
 .resume-link { gap: .5rem; color: var(--accent); }
 .resume-link:hover { color: var(--background); background: var(--accent); }
+#resume-highlights {
+  margin: 1rem 0 0;
+  padding-inline-start: 1.25rem;
+  color: var(--muted);
+}
+#resume-highlights li + li { margin-block-start: .375rem; }
+
 .contact-form {
   display: grid;
   gap: .5rem;

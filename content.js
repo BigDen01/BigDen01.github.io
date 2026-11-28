@@ -6,6 +6,10 @@ const portfolio = {
 - Make a contribution to an ever-evolving world.
 - Communicate with intent.`,
   resume: 'assets/resume11.25.26.pdf', // Example: 'assets/resume.pdf'
+  resumeHighlights: [
+    // Add one quoted highlight per line.
+    // 'Describe your accomplishment and the result.',
+  ],
   contactFormEndpoint: 'https://formspree.io/f/mqpqjgqr', // Paste the HTTPS form endpoint here.
   backgroundImage: 'assets/giphy.gif',
   backgroundTileWidth: 0, // Single image. Use 1500 to repeat it again.

@@ -99,6 +99,17 @@ if (portfolio.resume) {
   document.querySelector('#resume-content').replaceChildren(resume);
 }
 
+const resumeHighlights = document.querySelector('#resume-highlights');
+for (const highlight of portfolio.resumeHighlights ?? []) {
+  const text = highlight.trim();
+  if (!text) continue;
+
+  const item = document.createElement('li');
+  item.textContent = text;
+  resumeHighlights.append(item);
+}
+resumeHighlights.hidden = resumeHighlights.childElementCount === 0;
+
 const projectGrid = document.querySelector('#project-grid');
 const cardTemplate = document.querySelector('#project-card');
 const dialog = document.querySelector('#project-dialog');
