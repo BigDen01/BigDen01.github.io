@@ -95,7 +95,7 @@ const portfolio = {
        Specifically, we addressed the critical bottlenecks of extreme localized heat generation and the subsequent structural warpage\
         caused by mismatched material expansion in high-power chips.
       
-       Finally, a massive thank you to my teammates, Dennis Gao and Kelvin Cheung. \
+       Finally, a massive thank you to my teammates, Hiro Sakuma and Kelvin Cheung. \
        This milestone is a direct result of our dedication and countless horus of rigorous research we poured into this project.
        
        Here is our following paper:`,
