@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#191715;--text:#f4ede2;--light:#e6ab78;--sub:#beb2a5;--line:#3e3832;--pad:clamp(22px,7vw,116px);scroll-padding-top:32px}
+:root{color-scheme:dark;--bg:#191715;--text:#f4ede2;--light:#e6ab78;--sub:#beb2a5;--line:#3e3832;--pad:clamp(22px,7vw,116px);--nav-height:76px;scroll-padding-top:calc(var(--nav-height) + 16px)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Instrument Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .frame{width:min(100% - 2 * var(--pad),1240px);margin-inline:auto}
 a{color:inherit;text-decoration:none;transition:color .2s}
@@ -8,7 +8,11 @@ a:hover,.read,.meta,h1 span,h2 span,.brand span,.contact a,.back,.video-link,.do
 ::selection{background:#f0c59d;color:#111}
 .skip{position:absolute;z-index:4;top:-6em;background:var(--bg);padding:1rem}.skip:focus{top:0}
 header,nav,footer,.resume,.read,.ts-button,.contact a,footer a,.document{display:flex;align-items:center}
-header{justify-content:space-between;height:102px}
+header.frame{
+ position:sticky;top:0;z-index:3;background:var(--bg);
+ width:100%;padding-inline:max(var(--pad),50% - 620px);
+ justify-content:space-between;height:var(--nav-height);margin-block:13px
+}
 .brand{font-size:29px;font-weight:650;letter-spacing:-.063em;line-height:1}
 nav{gap:clamp(24px,3vw,50px);font-weight:500}
 nav a{color:#ded5ca}
@@ -106,7 +110,7 @@ figcaption{padding:14px 0;color:var(--sub)}.lead-image figcaption{padding-inline
 .overview h3{margin:10px 0}.project-actions{margin-top:12px}.cover{aspect-ratio:1.15}
 }
 @media(max-width:720px){
-:root{--pad:6vw}header{height:80px}.brand{font-size:24px}nav{gap:4.25vw;font-size:clamp(13px,3.55vw,16px)}
+:root{--pad:6vw;--nav-height:64px}header.frame{margin-block:8px}.brand{font-size:24px}nav{gap:4.25vw;font-size:clamp(13px,3.55vw,16px)}
 .resume{gap:3px}.hero{min-height:0;padding:12vw 0 15vw;display:block}
 .hero h1{font-size:clamp(42px,12vw,58px)}.intro p{font-size:clamp(17px,3.6vw,20px);margin-top:14px;max-width:39ch}
 .ts-button{font-size:15px;padding:12px 21px;min-height:46px}
