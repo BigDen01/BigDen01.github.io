@@ -1,3 +1,14 @@
+const backgroundVideo=document.querySelector('.backdrop video');
+if(backgroundVideo){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function updatePlayback(){
+    if(reduced.matches||document.hidden)backgroundVideo.pause();
+    else backgroundVideo.play().catch(()=>{}); // The browser may block autoplay.
+  }
+  reduced.addEventListener('change',updatePlayback);
+  document.addEventListener('visibilitychange',updatePlayback);
+  updatePlayback();
+}
 // Keep galleries out of the document until a visitor opens the corresponding project.
 for (const toggle of document.querySelectorAll('.project-actions button')) {
   const panel = document.getElementById(toggle.getAttribute('aria-controls'));

@@ -2,6 +2,35 @@
 :root{color-scheme:dark;--bg:#191715;--text:#f4ede2;--light:#e6ab78;--sub:#beb2a5;--line:#3e3832;--pad:clamp(22px,7vw,116px);--nav-height:76px;scroll-padding-top:calc(var(--nav-height) + 16px)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Instrument Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .frame{width:min(100% - 2 * var(--pad),1240px);margin-inline:auto}
+/* Only the charcoal layer fades. Text, project media and the sticky navigation stay opaque. */
+.scenic{
+ isolation:isolate;
+ --side:var(--edge);
+ --pad:calc(var(--side) + clamp(24px,3.3vw,58px))
+}
+.backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.backdrop>*{display:block;width:100%;height:100%;object-fit:cover;opacity:var(--brightness)}
+.backdrop::after{
+ content:"";position:absolute;inset:0 var(--side);background:var(--bg);
+ opacity:calc(100% - var(--transparency))
+}
+.scenic header.frame{
+ margin-top:0;
+ width:calc(100% - 2 * var(--side));
+ padding-inline:calc(max(var(--pad),50% - 620px) - var(--side))
+}
+@media(max-width:940px){
+ .scenic{--side:calc(var(--edge) / 2);--pad:calc(var(--side) + 4vw)}
+}
+@media(max-width:720px){
+ .scenic{--side:calc(var(--edge) / 3);--pad:calc(var(--side) + 4.5vw)}
+}
+@media(max-width:480px){
+ .scenic{--side:calc(var(--edge) / 5)}
+}
+@media(prefers-reduced-motion:reduce){
+ .backdrop img[src$=".gif" i],.backdrop video{display:none}
+}
 a{color:inherit;text-decoration:none;transition:color .2s}
 a:hover,.read,.meta,h1 span,h2 span,.brand span,.contact a,.back,.video-link,.document{color:var(--light)}
 :focus-visible{outline:3px solid var(--light);outline-offset:5px}
